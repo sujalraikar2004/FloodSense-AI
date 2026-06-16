@@ -1,0 +1,28 @@
+{
+  "accuracy": 87.71,
+  "cv_mean": 87.29,
+  "cv_std": 0.3,
+  "features": [
+    "rainfall_mm",
+    "elevation",
+    "slope",
+    "drainage_density",
+    "distance_to_drain",
+    "builtup_percentage",
+    "ndvi",
+    "ndbi",
+    "ndwi",
+    "population_density",
+    "road_density",
+    "water_level"
+  ],
+  "classes": [
+    "Low",
+    "Moderate",
+    "High",
+    "Very High"
+  ],
+  "n_train": 40000,
+  "n_test": 10000,
+  "model_type": "RandomForestClassifier"
+}

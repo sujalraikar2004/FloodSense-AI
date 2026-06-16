@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-white antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/5 bg-white/[0.03] backdrop-blur-sm;
+  }
+  .glass-card-hover {
+    @apply glass-card hover:bg-white/[0.06] transition-all duration-300;
+  }
+  .risk-gradient-low    { background: linear-gradient(135deg, #22c55e15, transparent); border-color: #22c55e25; }
+  .risk-gradient-moderate{ background: linear-gradient(135deg, #eab30815, transparent); border-color: #eab30825; }
+  .risk-gradient-high   { background: linear-gradient(135deg, #f9731615, transparent); border-color: #f9731625; }
+  .risk-gradient-critical{ background: linear-gradient(135deg, #ef444415, transparent); border-color: #ef444425; }
+
+  .sidebar-item {
+    @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200 text-slate-400 hover:bg-white/5 hover:text-white cursor-pointer;
+  }
+  .sidebar-item-active {
+    @apply bg-blue-600/20 text-blue-400 border border-blue-500/20;
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm
+           placeholder-slate-500 focus:outline-none focus:border-blue-500/50 transition-colors;
+  }
+
+  .btn-primary {
+    @apply flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-600
+           hover:from-blue-500 hover:to-cyan-500 text-white rounded-xl font-semibold
+           transition-all duration-200 shadow-lg shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply flex items-center gap-2 px-4 py-2 border border-white/10 text-slate-300
+           rounded-xl hover:bg-white/5 transition-colors text-sm;
+  }
+  .btn-danger {
+    @apply flex items-center gap-2 px-4 py-2 bg-red-600/20 border border-red-500/30
+           text-red-400 rounded-xl hover:bg-red-600/30 transition-colors text-sm;
+  }
+}
+
+/* Animated gradient background */
+.animated-bg {
+  background: linear-gradient(-45deg, #060d1a, #0a1628, #091523, #060d1a);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Leaflet dark overrides */
+.leaflet-popup-content-wrapper {
+  background: #0d1526 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #e2e8f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6) !important;
+}
+.leaflet-popup-tip { background: #0d1526 !important; }
+.leaflet-popup-close-button { color: #94a3b8 !important; }
+.leaflet-control-zoom a {
+  background: #0d1526 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #e2e8f0 !important;
+}
+.leaflet-control-zoom a:hover { background: #1e293b !important; }
+.leaflet-control-attribution {
+  background: rgba(9,15,31,0.8) !important;
+  color: #475569 !important;
+}
+.leaflet-control-attribution a { color: #3b82f6 !important; }
+.leaflet-control-layers {
+  background: #0d1526 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #e2e8f0 !important;
+  border-radius: 12px !important;
+}
+
+/* Chart tooltip */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #0d1526 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 8px !important;
+}
+
+/* Number animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-up { animation: countUp 0.6s ease forwards; }
+
+/* Ripple effect */
+@keyframes ripple {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.ripple { animation: ripple 1.5s ease-out infinite; }
